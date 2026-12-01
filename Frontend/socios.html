@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socios | Gimnasio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor barra-navegacion">
+            <a class="marca" href="index.html">
+                <span class="marca-icono" aria-hidden="true">GYM</span>
+                <span>Gimnasio</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="socios.html" aria-current="page">Socios</a>
+                <a href="clases.html">Clases</a>
+                <a href="inscripciones.html">Inscripciones</a>
+                <a href="profesores.html">Profesores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="encabezado-pagina">
+            <p class="etiqueta">Administración del gimnasio</p>
+            <h1>Socios</h1>
+            <p class="descripcion">Mantené al día los datos de los socios, sus vencimientos y renovaciones.</p>
+        </section>
+
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <div class="distribucion">
+            <section class="panel" aria-labelledby="titulo-listado">
+                <div class="panel-cabecera">
+                    <div>
+                        <h2 id="titulo-listado">Listado de socios</h2>
+                        <p>Consultá, editá, renová o eliminá los socios registrados.</p>
+                    </div>
+                    <div class="acciones-cabecera">
+                        <button type="button" id="boton-vencidos" class="boton boton-advertencia">Ver vencidos</button>
+                        <button type="button" id="boton-todos" class="boton boton-secundario" hidden>Ver todos</button>
+                        <button type="button" id="boton-actualizar" class="boton boton-secundario">Actualizar</button>
+                    </div>
+                </div>
+
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Listado de socios, desplazamiento horizontal">
+                    <table>
+                        <caption class="solo-lectores">Socios registrados y acciones disponibles</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">N.º socio</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Teléfono</th>
+                                <th scope="col">Vencimiento</th>
+                                <th scope="col">Situación</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-socios"></tbody>
+                    </table>
+                </div>
+                <p id="estado-tabla" class="estado-tabla" role="status">Cargando socios...</p>
+            </section>
+
+            <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
+                <div class="panel-cabecera">
+                    <div>
+                        <h2 id="titulo-formulario">Nuevo socio</h2>
+                        <p>Completá los datos para guardar el socio.</p>
+                    </div>
+                </div>
+
+                <form id="formulario-socio" class="formulario" novalidate>
+                    <input type="hidden" id="id-socio" value="">
+
+                    <div class="campo">
+                        <label for="numero-socio">Número de socio <span class="obligatorio">*</span></label>
+                        <input type="text" id="numero-socio" name="numeroSocio" maxlength="30" placeholder="Ej.: S-010" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre <span class="obligatorio">*</span></label>
+                        <input type="text" id="nombre" name="nombre" maxlength="80" autocomplete="given-name" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellido">Apellido <span class="obligatorio">*</span></label>
+                        <input type="text" id="apellido" name="apellido" maxlength="80" autocomplete="family-name" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Email <span class="obligatorio">*</span></label>
+                        <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono <span class="obligatorio">*</span></label>
+                        <input type="text" id="telefono" name="telefono" maxlength="30" autocomplete="tel" required>
+                    </div>
+
+                    <div class="campo" id="grupo-vencimiento">
+                        <label for="fecha-vencimiento">Fecha de vencimiento <span class="obligatorio">*</span></label>
+                        <input type="date" id="fecha-vencimiento" name="fechaVencimiento" required>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" id="boton-guardar" class="boton boton-primario">Crear socio</button>
+                        <button type="button" id="boton-cancelar" class="boton boton-secundario" hidden>Cancelar</button>
+                    </div>
+                    <p class="ayuda">Los campos con * son obligatorios. Para cambiar la fecha de vencimiento de un socio existente usá «Renovar».</p>
+                </form>
+            </section>
+        </div>
+
+        <section id="panel-renovacion" class="panel panel-formulario" aria-labelledby="titulo-renovacion" hidden>
+            <div class="panel-cabecera">
+                <div>
+                    <h2 id="titulo-renovacion">Renovar membresía</h2>
+                    <p>Ingresá la nueva fecha de vencimiento del socio.</p>
+                </div>
+            </div>
+
+            <form id="formulario-renovacion" class="formulario" novalidate>
+                <input type="hidden" id="id-renovacion" value="">
+
+                <div class="campo">
+                    <label for="nueva-fecha">Nueva fecha de vencimiento <span class="obligatorio">*</span></label>
+                    <input type="date" id="nueva-fecha" name="nuevaFechaVencimiento" required>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button type="submit" id="boton-renovar" class="boton boton-primario">Renovar</button>
+                    <button type="button" id="boton-cancelar-renovacion" class="boton boton-secundario">Cancelar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="contenedor pie">Sistema de gimnasio · Programación II</footer>
+    <script src="js/comun.js"></script>
+    <script src="js/socios.js"></script>
+</body>
+</html>

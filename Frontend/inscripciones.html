@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripciones | Gimnasio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor barra-navegacion">
+            <a class="marca" href="index.html">
+                <span class="marca-icono" aria-hidden="true">GYM</span>
+                <span>Gimnasio</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="socios.html">Socios</a>
+                <a href="clases.html">Clases</a>
+                <a href="inscripciones.html" aria-current="page">Inscripciones</a>
+                <a href="profesores.html">Profesores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="encabezado-pagina">
+            <p class="etiqueta">Administración del gimnasio</p>
+            <h1>Inscripciones</h1>
+            <p class="descripcion">Inscribí socios en las clases y gestioná el estado de cada inscripción.</p>
+        </section>
+
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <div class="distribucion">
+            <section class="panel" aria-labelledby="titulo-listado">
+                <div class="panel-cabecera">
+                    <div>
+                        <h2 id="titulo-listado">Listado de inscripciones</h2>
+                        <p>Filtrá por socio, confirmá o cancelá inscripciones.</p>
+                    </div>
+                    <button type="button" id="boton-actualizar" class="boton boton-secundario">Actualizar</button>
+                </div>
+
+                <div class="panel-filtro">
+                    <div class="campo">
+                        <label for="filtro-socio">Filtrar por socio</label>
+                        <select id="filtro-socio">
+                            <option value="">Todos los socios</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Listado de inscripciones, desplazamiento horizontal">
+                    <table>
+                        <caption class="solo-lectores">Inscripciones registradas y acciones disponibles</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Socio</th>
+                                <th scope="col">Clase</th>
+                                <th scope="col">Fecha de inscripción</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inscripciones"></tbody>
+                    </table>
+                </div>
+                <p id="estado-tabla" class="estado-tabla" role="status">Cargando inscripciones...</p>
+            </section>
+
+            <section class="panel panel-formulario" aria-labelledby="titulo-formulario">
+                <div class="panel-cabecera">
+                    <div>
+                        <h2 id="titulo-formulario">Nueva inscripción</h2>
+                        <p>Seleccioná el socio y la clase para inscribirlo.</p>
+                    </div>
+                </div>
+
+                <form id="formulario-inscripcion" class="formulario" novalidate>
+                    <input type="hidden" id="id-inscripcion" value="">
+
+                    <div class="campo">
+                        <label for="socio">Socio <span class="obligatorio">*</span></label>
+                        <select id="socio" name="socioId" required>
+                            <option value="">Seleccioná un socio</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="clase">Clase <span class="obligatorio">*</span></label>
+                        <select id="clase" name="claseId" required>
+                            <option value="">Seleccioná una clase</option>
+                        </select>
+                    </div>
+
+                    <div class="campo" id="grupo-estado" hidden>
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado">
+                            <option value="0">Confirmada</option>
+                            <option value="1">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" id="boton-guardar" class="boton boton-primario">Inscribir socio</button>
+                        <button type="button" id="boton-cancelar" class="boton boton-secundario" hidden>Cancelar</button>
+                    </div>
+                    <p class="ayuda">Los campos con * son obligatorios. En la edición sólo se puede cambiar el estado.</p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="contenedor pie">Sistema de gimnasio · Programación II</footer>
+    <script src="js/comun.js"></script>
+    <script src="js/inscripciones.js"></script>
+</body>
+</html>

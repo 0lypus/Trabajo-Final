@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Gimnasio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor barra-navegacion">
+            <a class="marca" href="index.html">
+                <span class="marca-icono" aria-hidden="true">GYM</span>
+                <span>Gimnasio</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html" aria-current="page">Inicio</a>
+                <a href="socios.html">Socios</a>
+                <a href="clases.html">Clases</a>
+                <a href="inscripciones.html">Inscripciones</a>
+                <a href="profesores.html">Profesores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="presentacion">
+            <p class="etiqueta">Panel de administración</p>
+            <h1>Todo el gimnasio, en un mismo lugar.</h1>
+            <p class="descripcion">Gestioná socios, clases, inscripciones y profesores desde el panel.</p>
+        </section>
+
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <section class="tarjetas" aria-label="Secciones del sistema">
+            <a class="tarjeta" href="socios.html">
+                <span class="tarjeta-icono" aria-hidden="true">S</span>
+                <h2>Socios</h2>
+                <p>Alta, edición, renovación y consulta de socios y sus vencimientos.</p>
+                <span class="tarjeta-enlace">Administrar socios</span>
+            </a>
+            <a class="tarjeta" href="clases.html">
+                <span class="tarjeta-icono" aria-hidden="true">C</span>
+                <h2>Clases</h2>
+                <p>Consultá las clases programadas, sus cupos y el profesor a cargo.</p>
+                <span class="tarjeta-enlace">Administrar clases</span>
+            </a>
+            <a class="tarjeta" href="inscripciones.html">
+                <span class="tarjeta-icono" aria-hidden="true">I</span>
+                <h2>Inscripciones</h2>
+                <p>Inscribí socios en las clases y gestioná el estado de cada inscripción.</p>
+                <span class="tarjeta-enlace">Administrar inscripciones</span>
+            </a>
+            <a class="tarjeta" href="profesores.html">
+                <span class="tarjeta-icono" aria-hidden="true">P</span>
+                <h2>Profesores</h2>
+                <p>Consultá el catálogo de profesores y su especialidad.</p>
+                <span class="tarjeta-enlace">Ver profesores</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="contenedor pie">Sistema de gimnasio · Programación II</footer>
+    <script src="js/comun.js"></script>
+</body>
+</html>

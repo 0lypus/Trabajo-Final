@@ -1,0 +1,480 @@
+@baseUrl = http://localhost:5064
+
+### Socios - listar
+GET {{baseUrl}}/Socio
+Accept: application/json
+
+### Socios - vencidos
+GET {{baseUrl}}/Socio/vencidos
+Accept: application/json
+
+### Socios - obtener por id (4 = S-001 en una base recién creada)
+GET {{baseUrl}}/Socio/4
+Accept: application/json
+
+### Socios - obtener inexistente (404)
+GET {{baseUrl}}/Socio/999
+Accept: application/json
+
+### Socios - id inválido (400)
+GET {{baseUrl}}/Socio/0
+Accept: application/json
+
+### Socios - crear (201). En una base recién creada devuelve el Id 8.
+POST {{baseUrl}}/Socio
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "apellido": "Vidal",
+  "email": "elena.vidal@mail.com",
+  "telefono": "555-2050",
+  "numeroSocio": "S-010",
+  "fechaVencimiento": "2027-12-31"
+}
+
+### Socios - crear con número duplicado (409). Ejecutar después del alta anterior.
+POST {{baseUrl}}/Socio
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "apellido": "Vidal",
+  "email": "elena.vidal@mail.com",
+  "telefono": "555-2050",
+  "numeroSocio": "S-010",
+  "fechaVencimiento": "2027-12-31"
+}
+
+### Socios - crear con email inválido (400)
+POST {{baseUrl}}/Socio
+Content-Type: application/json
+
+{
+  "nombre": "Elena",
+  "apellido": "Vidal",
+  "email": "correo-invalido",
+  "telefono": "555-2050",
+  "numeroSocio": "S-012",
+  "fechaVencimiento": "2027-12-31"
+}
+
+### Socios - actualizar (204)
+PUT {{baseUrl}}/Socio/4
+Content-Type: application/json
+
+{
+  "nombre": "Martina",
+  "apellido": "Gómez",
+  "email": "martina.gomez@mail.com",
+  "telefono": "555-9999"
+}
+
+### Socios - actualizar inexistente (404)
+PUT {{baseUrl}}/Socio/999
+Content-Type: application/json
+
+{
+  "nombre": "Martina",
+  "apellido": "Gómez",
+  "email": "martina.gomez@mail.com",
+  "telefono": "555-9999"
+}
+
+### Socios - actualizar con email inválido (400)
+PUT {{baseUrl}}/Socio/4
+Content-Type: application/json
+
+{
+  "nombre": "Martina",
+  "apellido": "Gómez",
+  "email": "correo-invalido",
+  "telefono": "555-9999"
+}
+
+### Socios - renovar (204)
+POST {{baseUrl}}/Socio/6/renovar
+Content-Type: application/json
+
+{
+  "nuevaFechaVencimiento": "2027-12-31"
+}
+
+### Socios - renovar con fecha no posterior (409)
+POST {{baseUrl}}/Socio/6/renovar
+Content-Type: application/json
+
+{
+  "nuevaFechaVencimiento": "2020-01-01"
+}
+
+### Socios - eliminar inexistente (404)
+DELETE {{baseUrl}}/Socio/999
+Accept: application/json
+
+### Socios - eliminar id inválido (400)
+DELETE {{baseUrl}}/Socio/0
+Accept: application/json
+
+### Socios - eliminar con inscripciones confirmadas (409)
+DELETE {{baseUrl}}/Socio/4
+Accept: application/json
+
+### Clases - listar
+GET {{baseUrl}}/Clase
+Accept: application/json
+
+### Clases - obtener por id
+GET {{baseUrl}}/Clase/1
+Accept: application/json
+
+### Clases - obtener inexistente (404)
+GET {{baseUrl}}/Clase/999
+Accept: application/json
+
+### Clases - id inválido (400)
+GET {{baseUrl}}/Clase/0
+Accept: application/json
+
+### Clases - crear (201). En una base recién creada devuelve el Id 4.
+POST {{baseUrl}}/Clase
+Content-Type: application/json
+
+{
+  "nombre": "Spinning",
+  "descripcion": "Clase de cardio en bicicleta",
+  "fechaHora": "2026-12-10T19:00:00",
+  "duracionMinutos": 45,
+  "cupoMaximo": 4,
+  "profesorId": 3
+}
+
+### Clases - crear con duración inválida (400)
+POST {{baseUrl}}/Clase
+Content-Type: application/json
+
+{
+  "nombre": "Inválida",
+  "descripcion": "",
+  "fechaHora": "2026-12-10T19:00:00",
+  "duracionMinutos": 0,
+  "cupoMaximo": 4,
+  "profesorId": 3
+}
+
+### Clases - crear con profesor inexistente (404)
+POST {{baseUrl}}/Clase
+Content-Type: application/json
+
+{
+  "nombre": "Sin profesor",
+  "descripcion": "",
+  "fechaHora": "2026-12-10T19:00:00",
+  "duracionMinutos": 45,
+  "cupoMaximo": 4,
+  "profesorId": 999
+}
+
+### Clases - actualizar (204)
+PUT {{baseUrl}}/Clase/1
+Content-Type: application/json
+
+{
+  "nombre": "Yoga para principiantes",
+  "descripcion": "Clase de introducción al yoga",
+  "fechaHora": "2026-12-10T09:00:00",
+  "duracionMinutos": 60,
+  "cupoMaximo": 3,
+  "profesorId": 1
+}
+
+### Clases - actualizar con cupo menor a los inscriptos (409)
+PUT {{baseUrl}}/Clase/1
+Content-Type: application/json
+
+{
+  "nombre": "Yoga para principiantes",
+  "descripcion": "Clase de introducción al yoga",
+  "fechaHora": "2026-12-10T09:00:00",
+  "duracionMinutos": 60,
+  "cupoMaximo": 1,
+  "profesorId": 1
+}
+
+### Clases - actualizar inexistente (404)
+PUT {{baseUrl}}/Clase/999
+Content-Type: application/json
+
+{
+  "nombre": "Yoga para principiantes",
+  "descripcion": "Clase de introducción al yoga",
+  "fechaHora": "2026-12-10T09:00:00",
+  "duracionMinutos": 60,
+  "cupoMaximo": 3,
+  "profesorId": 1
+}
+
+### Clases - eliminar inexistente (404)
+DELETE {{baseUrl}}/Clase/999
+Accept: application/json
+
+### Clases - eliminar id inválido (400)
+DELETE {{baseUrl}}/Clase/0
+Accept: application/json
+
+### Clases - eliminar con inscripciones confirmadas (409)
+DELETE {{baseUrl}}/Clase/1
+Accept: application/json
+
+### Clases - eliminar sin inscripciones (204). Ejecutar después del alta de Spinning.
+DELETE {{baseUrl}}/Clase/4
+Accept: application/json
+
+### Inscripciones - listar
+GET {{baseUrl}}/Inscripcion
+Accept: application/json
+
+### Inscripciones - filtrar por socio
+GET {{baseUrl}}/Inscripcion?socioId=4
+Accept: application/json
+
+### Inscripciones - filtro con id inválido (400)
+GET {{baseUrl}}/Inscripcion?socioId=0
+Accept: application/json
+
+### Inscripciones - obtener por id
+GET {{baseUrl}}/Inscripcion/1
+Accept: application/json
+
+### Inscripciones - obtener inexistente (404)
+GET {{baseUrl}}/Inscripcion/999
+Accept: application/json
+
+### Inscripciones - id inválido (400)
+GET {{baseUrl}}/Inscripcion/0
+Accept: application/json
+
+### Inscripciones - crear (201). En una base recién creada devuelve el Id 3.
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 4,
+  "claseId": 3
+}
+
+### Inscripciones - crear duplicada (409). Ejecutar después del alta anterior.
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 4,
+  "claseId": 3
+}
+
+### Inscripciones - crear con membresía vencida (409). Ejecutar antes de renovar al socio 6.
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 6,
+  "claseId": 1
+}
+
+### Inscripciones - crear con socio inexistente (404)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 999,
+  "claseId": 1
+}
+
+### Inscripciones - crear con clase inexistente (404)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 4,
+  "claseId": 999
+}
+
+### Inscripciones - crear con socioId inválido (400)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 0,
+  "claseId": 1
+}
+
+### Inscripciones - primer cupo de la clase 2 (201)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 5,
+  "claseId": 2
+}
+
+### Inscripciones - segundo cupo de la clase 2 (201)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 7,
+  "claseId": 2
+}
+
+### Inscripciones - cupo completo (409)
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 4,
+  "claseId": 2
+}
+
+### Inscripciones - cancelar (204)
+PUT {{baseUrl}}/Inscripcion/1
+Content-Type: application/json
+
+{
+  "estado": 1
+}
+
+### Inscripciones - cancelar una inscripción ya cancelada (409)
+PUT {{baseUrl}}/Inscripcion/1
+Content-Type: application/json
+
+{
+  "estado": 1
+}
+
+### Inscripciones - confirmar (204)
+PUT {{baseUrl}}/Inscripcion/1
+Content-Type: application/json
+
+{
+  "estado": 0
+}
+
+### Inscripciones - confirmar una inscripción ya confirmada (409)
+PUT {{baseUrl}}/Inscripcion/1
+Content-Type: application/json
+
+{
+  "estado": 0
+}
+
+### Inscripciones - estado fuera de rango (400)
+PUT {{baseUrl}}/Inscripcion/1
+Content-Type: application/json
+
+{
+  "estado": 2
+}
+
+### Inscripciones - actualizar inexistente (404)
+PUT {{baseUrl}}/Inscripcion/999
+Content-Type: application/json
+
+{
+  "estado": 1
+}
+
+### Inscripciones - eliminar inexistente (404)
+DELETE {{baseUrl}}/Inscripcion/999
+Accept: application/json
+
+### Inscripciones - eliminar id inválido (400)
+DELETE {{baseUrl}}/Inscripcion/0
+Accept: application/json
+
+### Inscripciones - eliminar (204). Ejecutar con una inscripción existente.
+DELETE {{baseUrl}}/Inscripcion/3
+Accept: application/json
+
+### Socios - crear socio para probar baja con inscripción cancelada (201)
+POST {{baseUrl}}/Socio
+Content-Type: application/json
+
+{
+  "nombre": "Baja",
+  "apellido": "Temporal",
+  "email": "baja.temporal@mail.com",
+  "telefono": "555-2060",
+  "numeroSocio": "S-011",
+  "fechaVencimiento": "2027-12-31"
+}
+
+### Clases - crear clase para probar baja con inscripción cancelada (201)
+POST {{baseUrl}}/Clase
+Content-Type: application/json
+
+{
+  "nombre": "Clase temporal",
+  "descripcion": "Para probar bajas",
+  "fechaHora": "2027-01-15T10:00:00",
+  "duracionMinutos": 30,
+  "cupoMaximo": 2,
+  "profesorId": 1
+}
+
+### Inscripciones - inscribir el socio y la clase temporales (201). Ajustar los Id devueltos por las dos altas anteriores.
+POST {{baseUrl}}/Inscripcion
+Content-Type: application/json
+
+{
+  "socioId": 9,
+  "claseId": 5
+}
+
+### Inscripciones - cancelar la inscripción temporal (204). Ajustar el Id devuelto por el alta anterior.
+PUT {{baseUrl}}/Inscripcion/6
+Content-Type: application/json
+
+{
+  "estado": 1
+}
+
+### Socios - eliminar socio con una inscripción cancelada (409)
+DELETE {{baseUrl}}/Socio/9
+Accept: application/json
+
+### Clases - eliminar clase con una inscripción cancelada (409)
+DELETE {{baseUrl}}/Clase/5
+Accept: application/json
+
+### Inscripciones - eliminar la inscripción temporal (204)
+DELETE {{baseUrl}}/Inscripcion/6
+Accept: application/json
+
+### Socios - eliminar el socio temporal sin inscripciones (204)
+DELETE {{baseUrl}}/Socio/9
+Accept: application/json
+
+### Clases - eliminar la clase temporal sin inscripciones (204)
+DELETE {{baseUrl}}/Clase/5
+Accept: application/json
+
+### Profesores - listar
+GET {{baseUrl}}/Profesor
+Accept: application/json
+
+### Profesores - obtener por id
+GET {{baseUrl}}/Profesor/1
+Accept: application/json
+
+### Profesores - obtener inexistente (404)
+GET {{baseUrl}}/Profesor/999
+Accept: application/json
+
+### Profesores - id inválido (400)
+GET {{baseUrl}}/Profesor/0
+Accept: application/json
+
+### Error interno (500). Requiere poner la base fuera de línea antes de ejecutar:
+### ALTER DATABASE GimnasioDb SET OFFLINE WITH ROLLBACK IMMEDIATE;
+GET {{baseUrl}}/Socio
+Accept: application/json

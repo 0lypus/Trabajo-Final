@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesores | Gimnasio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor barra-navegacion">
+            <a class="marca" href="index.html">
+                <span class="marca-icono" aria-hidden="true">GYM</span>
+                <span>Gimnasio</span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="socios.html">Socios</a>
+                <a href="clases.html">Clases</a>
+                <a href="inscripciones.html">Inscripciones</a>
+                <a href="profesores.html" aria-current="page">Profesores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="encabezado-pagina">
+            <p class="etiqueta">Administración del gimnasio</p>
+            <h1>Profesores</h1>
+            <p class="descripcion">Consultá el catálogo de profesores, su especialidad e información de contacto.</p>
+        </section>
+
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel" aria-labelledby="titulo-listado">
+            <div class="panel-cabecera">
+                <div>
+                    <h2 id="titulo-listado">Listado de profesores</h2>
+                    <p>El catálogo es de sólo lectura.</p>
+                </div>
+                <button type="button" id="boton-actualizar" class="boton boton-secundario">Actualizar</button>
+            </div>
+
+            <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Listado de profesores, desplazamiento horizontal">
+                <table>
+                    <caption class="solo-lectores">Profesores registrados y acciones disponibles</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Especialidad</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Identificación</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-profesores"></tbody>
+                </table>
+            </div>
+            <p id="estado-tabla" class="estado-tabla" role="status">Cargando profesores...</p>
+        </section>
+
+        <section id="panel-detalle" class="panel" aria-labelledby="titulo-detalle" hidden>
+            <div class="panel-cabecera">
+                <div>
+                    <h2 id="titulo-detalle">Detalle del profesor</h2>
+                    <p>Información completa del profesor seleccionado.</p>
+                </div>
+                <button type="button" id="boton-cerrar-detalle" class="boton boton-secundario">Cerrar</button>
+            </div>
+            <pre id="detalle-profesor" class="detalle-contenido"></pre>
+        </section>
+    </main>
+
+    <footer class="contenedor pie">Sistema de gimnasio · Programación II</footer>
+    <script src="js/comun.js"></script>
+    <script src="js/profesores.js"></script>
+</body>
+</html>
